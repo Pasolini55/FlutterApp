@@ -51,6 +51,19 @@ int sumOfDigits(int number) {
   return sum;
 }
 
+void exibirAlunos() {
+  Map<String, List<double>> alunos = {
+    'Renan': [8.5, 7.0, 9.0],
+    'Maria': [10.0, 9.5, 8.0],
+    'João': [6.5, 7.5, 8.0],
+  };
+
+  alunos.forEach((chave, valor) {
+    print('Aluno: $chave');
+    print('Notas: $valor');
+  });
+}
+
 void main() {
   group('Testes de Número perfeito', () {
     test('Número perfeito 6', () {
@@ -79,6 +92,12 @@ void main() {
 
     test('Soma dos dígitos de -1', () {
       expect(() => sumOfDigits(-1), throwsArgumentError);
+    });
+  });
+
+  group('Teste de alunos', () {
+    test('Percorrer mapa de alunos com forEach', () {
+      exibirAlunos();
     });
   });
 }
